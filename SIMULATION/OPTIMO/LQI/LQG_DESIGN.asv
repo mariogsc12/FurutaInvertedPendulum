@@ -1,0 +1,34 @@
+clear all; clc;
+%% Load model equations and parameters
+qube2_rotpen_eqns;
+
+C=[1 0 0 0;
+   0 1 0 0];
+D=[0;0];
+sys = ss(A,B,C,D);
+alpha0=pi;
+
+%% LQR
+
+% GA1 -- Q=[0.9718 0 0.0314 0.0592]; J=7.9953
+% Ga2 -- Q=[0.5100 0.0100 0.0100 0.0230]; J=7.7649
+
+Qlqr = diag([9.718 5 0.314 0.59]);
+Rlqr=1;
+
+[Klqr, ricatti, poles2] = lqr(sys,Qlqr,Rlqr,0);
+
+
+%% LQE -- KALMAN FILTER
+
+Sw=0.1; % Densidad espectral [N^2 m^2 / Hz]
+Sv=0.01; % Densidad espectral del ruido [deg^2/Hz]
+
+[~,LKalman,~]=lqe(A,Sw,C,Sv,0);
+
+%define noise variances
+Qn=.1; 
+Rn=.01;
+% LQE for observer
+% important, check the definition of the input and noise matrix [b,[1;1]]
+[kest,L,p] = kalman(ss(a,[b,[1;1]],c,0),Qn,Rn);

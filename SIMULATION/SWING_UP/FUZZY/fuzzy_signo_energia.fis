@@ -1,0 +1,45 @@
+[System]
+Name='fuzzy_signo_energia'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=1
+NumRules=6
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='energia'
+Range=[0 31]
+NumMFs=3
+MF1='medio':'trimf',[10 15 20]
+MF2='bajo':'trapmf',[-27.9 -3.1 5 15]
+MF3='alto':'trapmf',[15 25 34.1 58.9]
+
+[Input2]
+Name='signo'
+Range=[-1 1]
+NumMFs=2
+MF1='negativo':'trapmf',[-2.8 -1.2 -0.05 0]
+MF2='positivo':'trapmf',[0 0.05 1.2 2.8]
+
+[Output1]
+Name='voltaje'
+Range=[-10 10]
+NumMFs=5
+MF1='bajo':'trimf',[-15 -10 -5]
+MF2='medio_bajo':'trimf',[-10 -5 0]
+MF3='cero':'trimf',[-5 -5.551e-17 5]
+MF4='medio_alto':'trimf',[0 5 10]
+MF5='alto':'trimf',[5 10 15]
+
+[Rules]
+3 1, 3 (1) : 1
+3 2, 3 (1) : 1
+2 1, 5 (1) : 1
+2 2, 1 (1) : 1
+1 2, 2 (1) : 1
+1 1, 4 (1) : 1

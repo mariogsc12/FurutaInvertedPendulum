@@ -1,0 +1,41 @@
+%% DISEÑO DE MPC PARA PÉNDULO INVERTIDO (ESPACIO DE ESTADOS LINEALIZADO)
+
+clear; close all; clc;
+
+run("qube2_rotpen_param.m");   
+theta_0=0; % Ángulo inicial del péndulo
+alpha_0=0;
+
+%% Espacio de estados lineal simulador
+
+qube2_rotpen_param;
+qube2_rotpen_eqns;
+sys=ss(A,B,C,D);
+
+% Jt=Jr*Jp-mp^2*l^2*r^2;
+% A=(km^2/Rm + br)*Jp;
+% B=(km^2/Rm + br)*mp*l*r;
+% 
+% A_ss=[0,0,1,0;0,0,0,1;0,(mp^2*g*l^2*r)/Jt,-A/Jt,-(mp*l*bp*r)/Jt;0,(mp*g*l*Jr)/Jt,-B/Jt,-(bp*Jr)/Jt];
+% B_ss=[0;0;(km*Jp)/Jt*Rm;(km*mp*l*r)/Jt*Rm];
+% C_ss=eye(size(A_ss)); 
+% D_ss=[0;0;0;0];
+% 
+% sys=ss(A_ss,B_ss,C_ss,D_ss);
+
+%% Diseño del MPC
+
+Ts=0.01; % Tiempo de muestreo
+PredictionHorizon = 50;
+ControlHorizon = 20;
+mpcobj = mpc(sys,Ts,PredictionHorizon,ControlHorizon);
+%mpcobj.model.Nominal.Y=[0;0]; % Define el punto de trabajo (IMPORTANTE)
+mpcobj.MV.Min = -10;
+mpcobj.MV.Max = 10;
+%mpcobj.OutputVariables(1).Min=-1.57;
+%mpcobj.OutputVariables(1).Max=1.57;
+mpcobj.MV.ScaleFactor = 3;
+mpcobj.Weights.MVRate = 3;
+mpcobj.Weights.OutputVariables = [50 100 5 50];
+
+

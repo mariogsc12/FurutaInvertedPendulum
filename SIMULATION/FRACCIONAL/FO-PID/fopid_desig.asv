@@ -1,0 +1,32 @@
+clear all; clc;
+%% Load model equations and parameters
+qube2_rotpen_eqns;
+C=[1 0 0 0];
+D=0;
+sys = ss(A,B,C,D);
+
+num_theta = [18.37 6.9 -2096];  
+den_theta = [1 5.001 -166.9 -507.2 0]; 
+num_alpha = [18.16 0 0];  
+den_alpha = [1 5.001 -166.9 -507.2 0];  
+
+G_alpha = tf(num_alpha, den_alpha);  
+G_theta = tf(num_theta, den_theta);  
+
+G_theta_down = tf([18.37 2.504 760.4],[1 4.762 96.51 184 0]);
+G_alpha_down = tf([-18.16 0 0],[1 4.762 96.51 184 0]);
+
+%% Ajuste con ga
+
+kp_theta=0.25;
+kd_theta=0.52;
+ki_theta=1.1;
+mu_theta=0.96;
+lambda_theta=0.97;
+
+kp_alpha=45.51;
+kd_alpha=2.63;
+ki_alpha=0.48;
+mu_alpha=0.97;
+lambda_alpha=0.98;
+

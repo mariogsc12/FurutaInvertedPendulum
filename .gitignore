@@ -1,0 +1,19 @@
+# Ignore matlab dummy files
+**/slprj
+**/*.slxc
+
+
+# Ignore building files
+**/STM32*
+**/Core
+**/Drivers
+**/Middlewares
+**/*.*project*
+**/*.*ioc*
+**/.*ioc*
+**/*.bin
+**/*win64
+
+# Ignore additional files
+**/*qpoases*
+**/*ACADO*

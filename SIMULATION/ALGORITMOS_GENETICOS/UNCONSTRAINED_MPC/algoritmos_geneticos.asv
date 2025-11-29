@@ -1,0 +1,20 @@
+%% ALGORITMOS GENETICOS
+
+n_var=5;
+lb=[250 5 1 0.000001 10];
+ub=[550 30 5 0.0001 40];
+
+% qube2_rotpen_param;
+
+% GA options
+PopSize=50;
+MaxGenerations=25;
+options=gaoptimset('Display','off','Generations',MaxGenerations,'PopulationSize',PopSize,'PlotFcn',@gaplotbestf);
+obj=@(param) optimization(param);
+
+% GA command
+[param,best]=ga((obj),n_var,[],[],[],[],lb,ub,[],options);
+
+% ---- RESULTADOS (PARAM)-----
+% 1 --> 423.2374   16.7444    1.5170    4.2017e-05   27.4277
+% 2 --> 333.5507    9.9300    1.0281    5.2594e-06   15.5679

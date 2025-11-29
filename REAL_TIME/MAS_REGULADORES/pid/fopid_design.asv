@@ -1,0 +1,29 @@
+clear all; clc;
+%% Load parameters
+qube2_rotpen_param;
+
+%% PID parameters
+kp_theta=0.9897;
+ki_theta=0.72;
+kd_theta=1.097;
+lambda_theta=0.96;
+mu_theta=0.9753;
+
+kp_alpha=45.5184;
+ki_alpha=0.4828;
+kd_alpha=2.6378;
+lambda_alpha=1.0655;
+mu_alpha=1.0921;
+
+% 
+% kp_theta=1.7856;
+% ki_theta=2.1937;
+% kd_theta=0.8224;
+% lambda_theta=0.9116;
+% mu_theta=1.0850;
+% 
+% kp_alpha=26.9152;
+% ki_alpha=4;
+% kd_alpha=2.4543;
+% lambda_alpha=1.5;
+% mu_alpha=0.9868;

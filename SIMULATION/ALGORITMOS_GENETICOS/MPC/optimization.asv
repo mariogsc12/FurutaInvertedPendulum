@@ -1,0 +1,42 @@
+function J=optimization(param)
+
+A = [0     0      1       0;
+     0     0      0       1;
+     0  55.15  -4.446  -0.1816;
+     0 168.6   -4.395  -0.5551];
+
+B = [0;
+     0;
+     18.37;
+     18.16];
+
+C = eye(4);
+
+D = [0;0;0;0];
+sys=ss(A,B,C,D);
+Ts=0.002; % Tiempo de muestreo
+sys_dis=c2d(sys,Ts);
+
+
+PredictionHorizon = param(7);
+ControlHorizon = param(8);
+mpcobj = mpc(sys_dis,Ts,PredictionHorizon,ControlHorizon);
+
+mpcobj.MV.Min = -10;
+mpcobj.MV.Max = 10;
+mpcobj.MV.ScaleFactor = param(5); 
+mpcobj.Weights.MVRate = param(6); 
+mpcobj.Weights.OutputVariables = [param(1) param(2) param(3) param(4)];
+
+% lambda1=param(5);
+% lambda2=param(6);
+
+% assignin('base','lambda1',lambda1);
+% assignin('base','lambda2',lambda2);
+
+assignin('base','mpcobj',mpcobj);
+sim("MPC.slx");
+
+J=cost(end);
+
+end

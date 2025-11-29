@@ -1,0 +1,114 @@
+[System]
+Name='fuzzy2'
+Type='mamdani'
+Version=2.0
+NumInputs=4
+NumOutputs=4
+NumRules=20
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='theta'
+Range=[-3.14159265358979 3.14159265358979]
+NumMFs=5
+MF1='Z':'trimf',[-4.712 -3.142 -1.571]
+MF2='S':'trimf',[-3.142 -1.571 0]
+MF3='M':'trimf',[-1.571 1.388e-17 1.571]
+MF4='B':'trimf',[2.22e-16 1.571 3.142]
+MF5='L':'trimf',[1.571 3.142 4.712]
+
+[Input2]
+Name='alpha'
+Range=[-0.35 0.35]
+NumMFs=5
+MF1='Z':'trimf',[-0.525 -0.35 -0.175]
+MF2='S':'trimf',[-0.35 -0.175 0]
+MF3='M':'trimf',[-0.175 3.469e-18 0.175]
+MF4='B':'trimf',[-5.551e-17 0.175 0.35]
+MF5='L':'trimf',[0.175 0.35 0.525]
+
+[Input3]
+Name='theta_dot'
+Range=[-5 5]
+NumMFs=5
+MF1='Z':'trimf',[-7.5 -5 -2.5]
+MF2='S':'trimf',[-5 -2.5 0]
+MF3='M':'trimf',[-2.5 -2.776e-17 2.5]
+MF4='B':'trimf',[0 2.5 5]
+MF5='L':'trimf',[2.5 5 7.5]
+
+[Input4]
+Name='alpha_dot'
+Range=[-5 5]
+NumMFs=5
+MF1='Z':'trimf',[-7.5 -5 -2.5]
+MF2='S':'trimf',[-5 -2.5 0]
+MF3='M':'trimf',[-2.5 -2.776e-17 2.5]
+MF4='B':'trimf',[0 2.5 5]
+MF5='L':'trimf',[2.5 5 7.5]
+
+[Output1]
+Name='K_theta'
+Range=[-3.125 -1.875]
+NumMFs=5
+MF1='Z':'trimf',[-3.438 -3.125 -2.812]
+MF2='S':'trimf',[-3.125 -2.812 -2.5]
+MF3='M':'trimf',[-2.812 -2.5 -2.188]
+MF4='B':'trimf',[-2.5 -2.188 -1.875]
+MF5='L':'trimf',[-2.188 -1.875 -1.562]
+
+[Output2]
+Name='K_alpha'
+Range=[28 46]
+NumMFs=5
+MF1='Z':'trimf',[23.5 28 32.5]
+MF2='S':'trimf',[28 32.5 37]
+MF3='M':'trimf',[32.5 37 41.5]
+MF4='B':'trimf',[37 41.5 46]
+MF5='L':'trimf',[41.5 46 50.5]
+
+[Output3]
+Name='K_theta_dot'
+Range=[-1.7 -1]
+NumMFs=5
+MF1='Z':'trimf',[-1.875 -1.7 -1.525]
+MF2='S':'trimf',[-1.7 -1.525 -1.35]
+MF3='M':'trimf',[-1.525 -1.35 -1.175]
+MF4='B':'trimf',[-1.35 -1.175 -1]
+MF5='L':'trimf',[-1.175 -1 -0.825]
+
+[Output4]
+Name='K_alpha_dot'
+Range=[2.5 4]
+NumMFs=5
+MF1='Z':'trimf',[2.125 2.5 2.875]
+MF2='S':'trimf',[2.5 2.875 3.25]
+MF3='M':'trimf',[2.875 3.25 3.625]
+MF4='B':'trimf',[3.25 3.625 4]
+MF5='L':'trimf',[3.625 4 4.375]
+
+[Rules]
+1 0 0 0, 1 0 0 0 (1) : 1
+2 0 0 0, 2 0 0 0 (1) : 1
+3 0 0 0, 3 0 0 0 (1) : 1
+4 0 0 0, 4 0 0 0 (1) : 1
+5 0 0 0, 5 0 0 0 (1) : 1
+0 1 0 0, 0 1 0 0 (1) : 1
+0 2 0 0, 0 2 0 0 (1) : 1
+0 3 0 0, 0 3 0 0 (1) : 1
+0 4 0 0, 0 4 0 0 (1) : 1
+0 5 0 0, 0 5 0 0 (1) : 1
+0 0 1 0, 0 0 1 0 (1) : 1
+0 0 2 0, 0 0 2 0 (1) : 1
+0 0 3 0, 0 0 3 0 (1) : 1
+0 0 4 0, 0 0 4 0 (1) : 1
+0 0 5 0, 0 0 5 0 (1) : 1
+0 0 0 1, 0 0 0 1 (1) : 1
+0 0 0 2, 0 0 0 2 (1) : 1
+0 0 0 3, 0 0 0 3 (1) : 1
+0 0 0 4, 0 0 0 4 (1) : 1
+0 0 0 5, 0 0 0 5 (1) : 1
